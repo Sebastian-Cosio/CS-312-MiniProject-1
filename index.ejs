@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset ="utf-8"/>
+        <meta name="viewport" content="width=device-width, intial-scale=1.0">
+        <meta name="keywords" content="blog, posting website">
+        <link rel="stylesheet" href="/styles.css">
+
+    <title>
+        PostInstant
+    </title>
+
+</head>
+<body>
+    <div class="container">
+            <div class="header">
+            <h1>PostInstant</h1>
+
+                <hr>
+
+            <div class="navigation">
+                <div class="navigation-left">
+                <a href="" target="_self">Home</a>
+                <a href="" target="_self">For you page</a>
+                </div>
+    
+                <div class="navigation-right">
+                <a href="" target="_self">Login</a>
+                <a href="" target="_self">Signup</a>
+                </div>
+            </div>
+
+            </div>
+    <div class = "new-post-content">
+        <div class="new-post-header">
+            <h1>New Blog Post</h1>
+            <a href="/new">New Post</a>
+        </div>
+
+        <div class="posts">
+            <% posts.forEach(post => { %>
+                <div class="post">
+                    <div class="post-content">
+                    <h2><%= post.title %></h2>
+                    <p><%= post.content %></p>
+                    <small>By <%= post.author %> on <%= post.date %></small>
+                    </div>
+                    <div class="actions">
+                        <a href="/edit/<%= post.id %>" class="action-btn edit-btn">Edit</a>
+                        <form action="/delete/<%= post.id %>" method="POST" style="display:inline;">
+                            <button type="submit" class="action-btn delete-btn">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+     <div class="footer">
+
+                <h3>Contact us!</h3>
+
+                <div class="contact">
+                    Buisness Phone number:
+                <a href="callto:1234567899">
+                    (123)-456-7899
+                </a>
+
+                </div>
+
+                <div class="contact">
+                    Buisness Email:
+                 <a href="mailto:PostInstant@gmail.com">
+                    Postinstant@gmail.com
+                 </a>    
+
+
+            </div>
+            </div>
+</body>
+</html>
